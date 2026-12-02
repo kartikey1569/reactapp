@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f6f2" />
+    <meta name="description" content="A simple todo list that stays on your device." />
+    <title>My Todo List</title>
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <p class="eyebrow">YOUR DAY, YOUR PACE</p>
+        <h1>My todo list</h1>
+        <p class="subtitle">Keep track of the little things.</p>
+      </header>
+
+      <section class="todo-card" aria-label="Todo list">
+        <form class="add-form" id="todo-form">
+          <label class="sr-only" for="todo-input">Add a task</label>
+          <input
+            id="todo-input"
+            name="task"
+            type="text"
+            placeholder="What needs to get done?"
+            maxlength="160"
+            autocomplete="off"
+            required
+          />
+          <button class="add-button" type="submit">Add task</button>
+        </form>
+
+        <div class="list-toolbar">
+          <p id="task-count" aria-live="polite">0 tasks left</p>
+          <nav class="filters" aria-label="Filter tasks">
+            <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter" type="button" data-filter="active" aria-pressed="false">Active</button>
+            <button class="filter" type="button" data-filter="completed" aria-pressed="false">Done</button>
+          </nav>
+        </div>
+
+        <ul class="todo-list" id="todo-list"></ul>
+        <p class="empty-state" id="empty-state">Nothing here yet. Add your first task above.</p>
+
+        <footer class="list-footer">
+          <span id="completed-count">0 completed</span>
+          <button class="clear-button" id="clear-completed" type="button" hidden>Clear completed</button>
+        </footer>
+      </section>
+
+      <p class="privacy-note">Your list is saved in this browser on this device.</p>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
